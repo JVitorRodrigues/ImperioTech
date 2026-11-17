@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block titulo %}Catálogo - {{ nome_loja }}{% endblock %}
+
+{% block conteudo %}
+<h1 class="h3 mb-4">Catálogo de produtos</h1>
+
+{% if not produtos %}
+    <div class="alert alert-info">Nenhum produto disponível no momento.</div>
+{% endif %}
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+    {% for produto in produtos %}
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+
+            {% if produto.imagem %}
+                <img src="{{ produto.imagem }}" class="card-img-top" alt="{{ produto.nome }}"
+                     style="height: 200px; object-fit: cover;">
+            {% else %}
+                <div class="bg-secondary-subtle d-flex align-items-center justify-content-center"
+                     style="height: 200px; font-size: 3rem;">📦</div>
+            {% endif %}
+
+            <div class="card-body d-flex flex-column">
+                <small class="text-muted">{{ produto.categoria }}</small>
+                <h5 class="card-title">{{ produto.nome }}</h5>
+                <p class="card-text text-muted small">{{ produto.descricao }}</p>
+                <p class="fs-5 fw-bold text-primary mt-auto">{{ produto.preco | moeda }}</p>
+                <button class="btn btn-primary" disabled>Adicionar ao carrinho</button>
+            </div>
+
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
