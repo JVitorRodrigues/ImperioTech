@@ -1,6 +1,7 @@
 import os
-from flask import Flask
+
 from dotenv import load_dotenv
+from flask import Flask
 
 load_dotenv()
 
@@ -11,11 +12,16 @@ app = Flask(
 )
 app.secret_key = os.getenv("SECRET_KEY", "chave-de-desenvolvimento")
 
+from servicos.servico_carrinho import quantidade_total
+
 
 @app.context_processor
 def variaveis_globais():
-    """Deixa o nome da loja disponível em todas as páginas."""
-    return {"nome_loja": os.getenv("NOME_LOJA", "Loja")}
+    """Disponível em todas as páginas: nome da loja e itens no carrinho."""
+    return {
+        "nome_loja": os.getenv("NOME_LOJA", "Loja"),
+        "itens_no_carrinho": quantidade_total(),
+    }
 
 
 @app.template_filter("moeda")
@@ -25,9 +31,17 @@ def formatar_moeda(valor):
     return "R$ " + texto.replace(",", "X").replace(".", ",").replace("X", ".")
 
 
+from rotas.administrador import administrador_bp
+from rotas.autenticacao import autenticacao_bp
+from rotas.carrinho import carrinho_bp
+from rotas.finalizacao import finalizacao_bp
 from rotas.produtos import produtos_bp
 
 app.register_blueprint(produtos_bp)
+app.register_blueprint(autenticacao_bp)
+app.register_blueprint(administrador_bp)
+app.register_blueprint(carrinho_bp)
+app.register_blueprint(finalizacao_bp)
 
 
 if __name__ == "__main__":

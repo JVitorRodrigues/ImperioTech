@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block titulo %}Painel - {{ nome_loja }}{% endblock %}
+
+{% block conteudo %}
+<h1 class="h3">Painel administrativo</h1>
+<p class="text-muted">Conectado como {{ session.get('email_admin') }}</p>
+
+<div class="d-flex gap-2">
+    <a href="{{ url_for('administrador.novo_produto') }}" class="btn btn-primary">Cadastrar produto</a>
+    <button class="btn btn-outline-primary" disabled>Gerenciar produtos</button>
+</div>
+<p class="text-muted small mt-2">Os botões serão ativados nos próximos passos.</p>
+{% endblock %}

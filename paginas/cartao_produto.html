@@ -1,0 +1,32 @@
+<div class="col">
+    <div class="card h-100 shadow-sm">
+
+        <a href="{{ url_for('produtos.detalhe', id_produto=produto.id) }}" class="text-decoration-none">
+            {% if produto.imagem %}
+                <img src="{{ produto.imagem }}" class="card-img-top" alt="{{ produto.nome }}"
+                     style="height: 200px; object-fit: cover;">
+            {% else %}
+                <div class="bg-secondary-subtle d-flex align-items-center justify-content-center"
+                     style="height: 200px; font-size: 3rem;">📦</div>
+            {% endif %}
+        </a>
+
+        <div class="card-body d-flex flex-column">
+            <small class="text-muted">{{ produto.categoria }}{% if produto.marca %} · {{ produto.marca }}{% endif %}</small>
+            <h5 class="card-title fs-6">
+                <a href="{{ url_for('produtos.detalhe', id_produto=produto.id) }}"
+                   class="text-dark text-decoration-none">{{ produto.nome }}</a>
+            </h5>
+
+            <div class="mt-auto">
+                {% if produto.preco_antigo %}
+                    <small class="text-muted text-decoration-line-through">{{ produto.preco_antigo | moeda }}</small>
+                {% endif %}
+                <p class="fs-5 fw-bold text-primary mb-2">{{ produto.preco | moeda }}</p>
+                <a href="{{ url_for('produtos.detalhe', id_produto=produto.id) }}"
+                   class="btn btn-outline-primary w-100">Ver produto</a>
+            </div>
+        </div>
+
+    </div>
+</div>

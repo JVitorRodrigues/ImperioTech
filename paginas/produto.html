@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ produto.nome }} - {{ nome_loja }}{% endblock %}
+
+{% block conteudo %}
+<a href="{{ url_for('produtos.catalogo') }}" class="text-decoration-none">← Voltar ao catálogo</a>
+
+<div class="row g-4 my-2">
+    <div class="col-md-5">
+        {% if produto.imagem %}
+            <img src="{{ produto.imagem }}" class="img-fluid rounded shadow-sm" alt="{{ produto.nome }}">
+        {% else %}
+            <div class="bg-secondary-subtle rounded d-flex align-items-center justify-content-center"
+                 style="height: 320px; font-size: 5rem;">📦</div>
+        {% endif %}
+    </div>
+
+    <div class="col-md-7">
+        <small class="text-muted">{{ produto.categoria }}{% if produto.marca %} · {{ produto.marca }}{% endif %}</small>
+        <h1 class="h3">{{ produto.nome }}</h1>
+
+        {% if produto.preco_antigo %}
+            <div class="text-muted text-decoration-line-through">{{ produto.preco_antigo | moeda }}</div>
+        {% endif %}
+        <p class="display-6 fw-bold text-primary">{{ produto.preco | moeda }}</p>
+
+        <p>{{ produto.descricao }}</p>
+
+        {% if produto.especificacoes %}
+        <table class="table table-sm w-auto">
+            {% for nome, valor in produto.especificacoes.items() %}
+            <tr><th class="text-capitalize pe-4">{{ nome }}</th><td>{{ valor }}</td></tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+
+        <p class="text-muted">Estoque: {{ produto.estoque }} unidade(s)</p>
+
+        {% if produto.estoque > 0 %}
+        <form method="post" action="{{ url_for('carrinho.adicionar', id_produto=produto.id) }}">
+            <button class="btn btn-primary btn-lg">🛒 Adicionar ao carrinho</button>
+        </form>
+        {% else %}
+            <button class="btn btn-secondary btn-lg" disabled>Sem estoque</button>
+        {% endif %}
+    </div>
+</div>
+
+{% if recentes %}
+<section class="mt-4">
+    <h2 class="h5">🕘 Visualizados recentemente</h2>
+    <div class="row row-cols-2 row-cols-lg-4 g-3">
+        {% for produto in recentes %}
+            {% include "cartao_produto.html" %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}
