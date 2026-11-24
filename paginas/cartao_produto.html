@@ -1,30 +1,39 @@
 <div class="col">
-    <div class="card h-100 shadow-sm">
+    <div class="card h-100 shadow-sm cartao-produto">
 
-        <a href="{{ url_for('produtos.detalhe', id_produto=produto.id) }}" class="text-decoration-none">
+        <a href="{{ url_for('produtos.detalhe', id_produto=produto.id) }}" class="text-decoration-none position-relative d-block">
             {% if produto.imagem %}
-                <img src="{{ produto.imagem }}" class="card-img-top" alt="{{ produto.nome }}"
-                     style="height: 200px; object-fit: cover;">
+                <img src="{{ produto.imagem }}" class="imagem-produto" alt="{{ produto.nome }}">
             {% else %}
-                <div class="bg-secondary-subtle d-flex align-items-center justify-content-center"
-                     style="height: 200px; font-size: 3rem;">📦</div>
+                <div class="sem-imagem">📦</div>
+            {% endif %}
+
+            {% if produto.preco_antigo and produto.preco_antigo > produto.preco %}
+                <span class="selo-desconto">
+                    -{{ (((produto.preco_antigo - produto.preco) / produto.preco_antigo) * 100) | round | int }}%
+                </span>
+            {% endif %}
+
+            {% if produto.estoque > 0 and produto.estoque <= 5 %}
+                <span class="selo-estoque">Últimas unidades</span>
             {% endif %}
         </a>
 
         <div class="card-body d-flex flex-column">
-            <small class="text-muted">{{ produto.categoria }}{% if produto.marca %} · {{ produto.marca }}{% endif %}</small>
-            <h5 class="card-title fs-6">
+            <div class="categoria-marca">{{ produto.categoria }}{% if produto.marca %} · {{ produto.marca }}{% endif %}</div>
+
+            <h5 class="nome-produto fs-6 mt-1">
                 <a href="{{ url_for('produtos.detalhe', id_produto=produto.id) }}"
                    class="text-dark text-decoration-none">{{ produto.nome }}</a>
             </h5>
 
-            <div class="mt-auto">
-                {% if produto.preco_antigo %}
+            <div class="mt-auto pt-2">
+                {% if produto.preco_antigo and produto.preco_antigo > produto.preco %}
                     <small class="text-muted text-decoration-line-through">{{ produto.preco_antigo | moeda }}</small>
                 {% endif %}
-                <p class="fs-5 fw-bold text-primary mb-2">{{ produto.preco | moeda }}</p>
+                <p class="preco fs-5 mb-2">{{ produto.preco | moeda }}</p>
                 <a href="{{ url_for('produtos.detalhe', id_produto=produto.id) }}"
-                   class="btn btn-outline-primary w-100">Ver produto</a>
+                   class="btn btn-primary w-100">Ver produto</a>
             </div>
         </div>
 

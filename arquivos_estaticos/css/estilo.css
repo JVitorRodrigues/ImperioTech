@@ -1,0 +1,173 @@
+:root {
+    --cor-principal: #4f46e5;
+    --cor-principal-escura: #4338ca;
+    --cor-fundo: #f4f6fb;
+    --cor-escura: #0f172a;
+    --cor-texto-suave: #64748b;
+    --raio: 14px;
+}
+
+body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--cor-fundo);
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; }
+
+/* Botões na cor do tema */
+.btn-primary {
+    --bs-btn-bg: var(--cor-principal);
+    --bs-btn-border-color: var(--cor-principal);
+    --bs-btn-hover-bg: var(--cor-principal-escura);
+    --bs-btn-hover-border-color: var(--cor-principal-escura);
+    --bs-btn-active-bg: var(--cor-principal-escura);
+    --bs-btn-active-border-color: var(--cor-principal-escura);
+    --bs-btn-disabled-bg: var(--cor-principal);
+    --bs-btn-disabled-border-color: var(--cor-principal);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--cor-principal);
+    --bs-btn-border-color: var(--cor-principal);
+    --bs-btn-hover-bg: var(--cor-principal);
+    --bs-btn-hover-border-color: var(--cor-principal);
+    --bs-btn-active-bg: var(--cor-principal);
+    --bs-btn-active-border-color: var(--cor-principal);
+}
+
+.text-primary { color: var(--cor-principal) !important; }
+
+/* Barra de navegação */
+.barra-topo {
+    background: var(--cor-escura);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.25);
+}
+
+.barra-topo .navbar-brand {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.barra-topo .navbar-brand span { color: #a5b4fc; }
+
+/* Banner do catálogo */
+.banner {
+    background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 60%, #7c3aed 100%);
+    color: #fff;
+    border-radius: var(--raio);
+    padding: 2.2rem 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 10px 30px rgba(79, 70, 229, 0.25);
+}
+
+.banner h1 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.banner p { color: #e0e7ff; }
+
+.banner .form-control {
+    border: 0;
+    padding: 0.7rem 1rem;
+}
+
+.banner .btn-buscar {
+    background: #fff;
+    color: var(--cor-principal);
+    font-weight: 600;
+    border: 0;
+}
+
+/* Botões de categoria */
+.categorias .btn {
+    border-radius: 999px;
+    padding-inline: 1rem;
+    font-weight: 500;
+}
+
+/* Cartões de produto */
+.cartao-produto {
+    border: 0;
+    border-radius: var(--raio);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cartao-produto:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14) !important;
+}
+
+.imagem-produto {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+    background: #fff;
+}
+
+.sem-imagem {
+    height: 200px;
+    font-size: 3rem;
+    background: linear-gradient(135deg, #e0e7ff, #f1f5f9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.selo-desconto {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+}
+
+.selo-estoque {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #f59e0b;
+    color: #1e293b;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+}
+
+.nome-produto {
+    font-weight: 600;
+    line-height: 1.3;
+    min-height: 2.6em;
+}
+
+.categoria-marca {
+    color: var(--cor-texto-suave);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.preco {
+    font-weight: 800;
+    color: var(--cor-principal);
+}
+
+/* Cartões e tabelas gerais */
+.card { border-radius: var(--raio); }
+.table { --bs-table-bg: transparent; }
+
+/* Rodapé */
+.rodape {
+    background: var(--cor-escura);
+    color: #94a3b8;
+    font-size: 0.9rem;
+}

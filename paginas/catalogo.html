@@ -3,24 +3,28 @@
 {% block titulo %}Catálogo - {{ nome_loja }}{% endblock %}
 
 {% block conteudo %}
-<h1 class="h3 mb-3">Catálogo de produtos</h1>
 
-<!-- Busca por nome -->
-<form method="get" action="{{ url_for('produtos.catalogo') }}" class="row g-2 mb-3">
-    {% if categoria_atual %}
-        <input type="hidden" name="categoria" value="{{ categoria_atual }}">
-    {% endif %}
-    <div class="col">
-        <input type="text" name="q" value="{{ busca }}" class="form-control"
-               placeholder="Buscar produto pelo nome...">
-    </div>
-    <div class="col-auto">
-        <button class="btn btn-primary">Buscar</button>
-    </div>
-</form>
+<!-- Banner com a busca -->
+<section class="banner">
+    <h1 class="h2">Tecnologia com o melhor preço</h1>
+    <p class="mb-3">Smartphones, notebooks, TVs, games e muito mais.</p>
+
+    <form method="get" action="{{ url_for('produtos.catalogo') }}" class="row g-2">
+        {% if categoria_atual %}
+            <input type="hidden" name="categoria" value="{{ categoria_atual }}">
+        {% endif %}
+        <div class="col">
+            <input type="text" name="q" value="{{ busca }}" class="form-control"
+                   placeholder="Buscar produto pelo nome...">
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-buscar px-4">Buscar</button>
+        </div>
+    </form>
+</section>
 
 <!-- Botões de categoria -->
-<div class="d-flex flex-wrap gap-2 mb-4">
+<div class="categorias d-flex flex-wrap gap-2 mb-4">
     <a href="{{ url_for('produtos.catalogo', q=busca or None) }}"
        class="btn btn-sm {{ 'btn-dark' if not categoria_atual else 'btn-outline-dark' }}">Todas</a>
     {% for categoria in categorias %}
@@ -34,13 +38,13 @@
 <!-- Histórico guardado no Redis -->
 {% if recentes %}
 <section class="mb-4">
-    <h2 class="h5">🕘 Visualizados recentemente</h2>
+    <h2 class="h5 fw-bold">🕘 Visualizados recentemente</h2>
     <div class="row row-cols-2 row-cols-lg-4 g-3">
         {% for produto in recentes %}
             {% include "cartao_produto.html" %}
         {% endfor %}
     </div>
-    <hr>
+    <hr class="my-4">
 </section>
 {% endif %}
 
