@@ -47,7 +47,7 @@ Navegador ⇄ Flask ⇄ Supabase  (login e permissão)
 
 ## Telas do sistema
 
-> As imagens ficam na pasta `docs/prints/`. Para cada tela abaixo, salve o print com o **mesmo nome de arquivo** indicado.
+> As imagens ficam na pasta `docs/prints/`.
 
 ### Módulo do cliente
 
@@ -180,7 +180,6 @@ WHATSAPP_NUMERO=
 - `SECRET_KEY`: gere com `python -c "import secrets; print(secrets.token_hex(32))"`
 - `WHATSAPP_NUMERO`: DDI + DDD + número, só dígitos (ex.: `5586999999999`)
 
-> ⚠️ O arquivo `.env` contém credenciais e **não deve ser enviado ao GitHub**.
 
 ### 7. Importar os produtos de exemplo
 ```bash
@@ -245,7 +244,7 @@ ImperioTech/
 
 **Redis — histórico de visualizações:** lista `recentes:<id_do_visitante>`, com no máximo 4 produtos (`LTRIM`), sem repetição (`LREM`), do mais novo ao mais antigo (`LPUSH`) e expiração de 24 horas (`EXPIRE`). Se o Redis estiver indisponível, o catálogo continua funcionando, só sem o histórico.
 
-**Supabase — tabela `administradores`:** ter conta no Supabase não dá acesso ao painel; o usuário precisa estar nesta tabela. Ela é protegida por RLS (Row Level Security).
+**Supabase — tabela `administradores`:** ter conta no Supabase não dá acesso ao painel; o usuário precisa estar nesta tabela. Ela é protegida por RLS.
 
 **Carrinho:** fica na sessão do Flask e guarda só `{id_do_produto: quantidade}`. Preços, estoque e total são sempre recalculados no servidor a partir do MongoDB.
 
