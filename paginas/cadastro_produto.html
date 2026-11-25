@@ -1,10 +1,13 @@
 {% extends "base.html" %}
 
-{% block titulo %}Cadastrar produto - {{ nome_loja }}{% endblock %}
+{% set editando = produto is not none %}
+
+{% block titulo %}{{ 'Editar' if editando else 'Cadastrar' }} produto - {{ nome_loja }}{% endblock %}
 
 {% block conteudo %}
-<a href="{{ url_for('administrador.painel') }}" class="text-decoration-none">← Voltar ao painel</a>
-<h1 class="h3 my-3">Cadastrar produto</h1>
+<a href="{{ url_for('administrador.gerenciar_produtos') if editando else url_for('administrador.painel') }}"
+   class="text-decoration-none">← Voltar</a>
+<h1 class="h3 my-3">{{ 'Editar produto' if editando else 'Cadastrar produto' }}</h1>
 
 <div class="card shadow-sm">
     <div class="card-body p-4">
@@ -12,33 +15,38 @@
 
             <div class="col-md-8">
                 <label class="form-label" for="nome">Nome *</label>
-                <input type="text" id="nome" name="nome" class="form-control" required>
+                <input type="text" id="nome" name="nome" class="form-control" required
+                       value="{{ produto.nome if editando else '' }}">
             </div>
 
             <div class="col-md-4">
                 <label class="form-label" for="marca">Marca</label>
-                <input type="text" id="marca" name="marca" class="form-control">
+                <input type="text" id="marca" name="marca" class="form-control"
+                       value="{{ produto.marca if editando else '' }}">
             </div>
 
             <div class="col-12">
                 <label class="form-label" for="descricao">Descrição</label>
-                <textarea id="descricao" name="descricao" rows="3" class="form-control"></textarea>
+                <textarea id="descricao" name="descricao" rows="3" class="form-control">{{ produto.descricao if editando else '' }}</textarea>
             </div>
 
             <div class="col-md-4">
                 <label class="form-label" for="preco">Preço (R$) *</label>
-                <input type="text" id="preco" name="preco" class="form-control" placeholder="3500,00" required>
+                <input type="text" id="preco" name="preco" class="form-control" placeholder="3500,00" required
+                       value="{{ ('%.2f' | format(produto.preco)) | replace('.', ',') if editando else '' }}">
             </div>
 
             <div class="col-md-4">
                 <label class="form-label" for="estoque">Estoque</label>
-                <input type="number" id="estoque" name="estoque" class="form-control" min="0" value="0">
+                <input type="number" id="estoque" name="estoque" class="form-control" min="0"
+                       value="{{ produto.estoque if editando else 0 }}">
             </div>
 
             <div class="col-md-4">
                 <label class="form-label" for="categoria">Categoria *</label>
                 <input type="text" id="categoria" name="categoria" class="form-control"
-                       list="lista-categorias" required>
+                       list="lista-categorias" required
+                       value="{{ produto.categoria if editando else '' }}">
                 <datalist id="lista-categorias">
                     {% for categoria in categorias %}
                         <option value="{{ categoria }}">
@@ -49,16 +57,18 @@
             <div class="col-12">
                 <label class="form-label" for="imagem">Link da imagem</label>
                 <input type="url" id="imagem" name="imagem" class="form-control"
-                       placeholder="https://exemplo.com/foto.jpg">
+                       placeholder="https://exemplo.com/foto.jpg"
+                       value="{{ produto.imagem if editando else '' }}">
             </div>
 
             <div class="col-12 form-check ms-2">
-                <input type="checkbox" id="ativo" name="ativo" class="form-check-input" checked>
+                <input type="checkbox" id="ativo" name="ativo" class="form-check-input"
+                       {% if not editando or produto.ativo %}checked{% endif %}>
                 <label class="form-check-label" for="ativo">Produto disponível no catálogo</label>
             </div>
 
             <div class="col-12">
-                <button class="btn btn-primary">Salvar produto</button>
+                <button class="btn btn-primary">{{ 'Salvar alterações' if editando else 'Salvar produto' }}</button>
             </div>
 
         </form>

@@ -6,9 +6,29 @@
 <h1 class="h3">Painel administrativo</h1>
 <p class="text-muted">Conectado como {{ session.get('email_admin') }}</p>
 
-<div class="d-flex gap-2">
-    <a href="{{ url_for('administrador.novo_produto') }}" class="btn btn-primary">Cadastrar produto</a>
-    <button class="btn btn-outline-primary" disabled>Gerenciar produtos</button>
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center"><div class="card-body">
+            <div class="display-6 fw-bold">{{ resumo.total }}</div>
+            <div class="text-muted">Produtos cadastrados</div>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center"><div class="card-body">
+            <div class="display-6 fw-bold text-success">{{ resumo.ativos }}</div>
+            <div class="text-muted">Disponíveis</div>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center"><div class="card-body">
+            <div class="display-6 fw-bold text-danger">{{ resumo.inativos }}</div>
+            <div class="text-muted">Indisponíveis</div>
+        </div></div>
+    </div>
 </div>
-<p class="text-muted small mt-2">Os botões serão ativados nos próximos passos.</p>
+
+<div class="d-flex gap-2">
+    <a href="{{ url_for('administrador.novo_produto') }}" class="btn btn-outline-primary">Cadastrar produto</a>
+    <a href="{{ url_for('administrador.gerenciar_produtos') }}" class="btn btn-outline-primary">Gerenciar produtos</a>
+</div>
 {% endblock %}

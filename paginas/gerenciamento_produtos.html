@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block titulo %}Gerenciar produtos - {{ nome_loja }}{% endblock %}
+
+{% block conteudo %}
+<a href="{{ url_for('administrador.painel') }}" class="text-decoration-none">← Voltar ao painel</a>
+
+<div class="d-flex justify-content-between align-items-center my-3">
+    <h1 class="h3 mb-0">Gerenciar produtos</h1>
+    <a href="{{ url_for('administrador.novo_produto') }}" class="btn btn-primary">+ Novo produto</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col">
+        <input type="text" name="q" value="{{ busca }}" class="form-control"
+               placeholder="Buscar pelo nome...">
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-outline-primary">Buscar</button>
+    </div>
+</form>
+
+<p class="text-muted small">{{ produtos | length }} produto(s)</p>
+
+<div class="table-responsive">
+    <table class="table align-middle bg-white shadow-sm">
+        <thead class="table-light">
+            <tr>
+                <th>Produto</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Estoque</th>
+                <th>Situação</th>
+                <th class="text-end">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for produto in produtos %}
+            <tr>
+                <td>{{ produto.nome }}</td>
+                <td>{{ produto.categoria }}</td>
+                <td>{{ produto.preco | moeda }}</td>
+                <td>{{ produto.estoque }}</td>
+                <td>
+                    {% if produto.ativo %}
+                        <span class="badge text-bg-success">Ativo</span>
+                    {% else %}
+                        <span class="badge text-bg-secondary">Inativo</span>
+                    {% endif %}
+                </td>
+                <td class="text-end">
+                    <div class="d-inline-flex gap-1">
+                        <a href="{{ url_for('administrador.editar_produto', id_produto=produto.id) }}"
+                           class="btn btn-sm btn-outline-primary">Editar</a>
+
+                        <form method="post" action="{{ url_for('administrador.alternar_produto', id_produto=produto.id) }}">
+                            <button class="btn btn-sm btn-outline-secondary">
+                                {{ 'Desativar' if produto.ativo else 'Ativar' }}
+                            </button>
+                        </form>
+
+                        <form method="post" action="{{ url_for('administrador.excluir_produto', id_produto=produto.id) }}"
+                              onsubmit="return confirm('Excluir este produto definitivamente?')">
+                            <button class="btn btn-sm btn-outline-danger">Excluir</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-center text-muted py-4">Nenhum produto encontrado.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
