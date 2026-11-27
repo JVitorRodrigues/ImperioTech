@@ -283,3 +283,6 @@ Aguardo confirmação. Obrigado!
 | Atualizar um produto e ver a alteração no catálogo | ✅ Implementado |
 | Desativar um produto e confirmar que some do catálogo | ✅ Implementado |
 
+## Link do vídeo:
+https://drive.google.com/file/d/15f5E0wPdDHcz6iomvGoOjr4a-ZpCavxh/view?usp=sharing
+
