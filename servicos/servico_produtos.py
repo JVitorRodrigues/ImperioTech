@@ -1,4 +1,5 @@
 import re
+import uuid
 
 from bson import ObjectId
 
@@ -82,6 +83,7 @@ def buscar_produto_admin(id_produto):
 def cadastrar_produto(dados):
     """Grava um novo produto no MongoDB e devolve o id criado."""
     produto = {
+        "sku": "ADM-" + uuid.uuid4().hex[:8].upper(),  # código único gerado pelo sistema
         "nome": dados["nome"],
         "descricao": dados["descricao"],
         "preco": dados["preco"],
